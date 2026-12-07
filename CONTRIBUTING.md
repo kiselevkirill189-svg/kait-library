@@ -23,6 +23,9 @@
    git clone https://github.com/kiselevkirill189-svg/kait-library.git
    cd kait-library
    ```
+   Нужна другая ветка — клонируйте сразу её: `git clone -b ИМЯ_ВЕТКИ ссылка`. Если вы переключились
+   (`git switch`) с ветки без `.gitattributes` на ветку с ним, часть файлов останется с CRLF —
+   извлеките их заново: `git rm -r --cached -q .` и `git reset --hard` (только когда нет своих изменений).
 2. Создать базу данных и загрузить **по порядку** структуру и тестовые данные
    (в XAMPP: `C:\xampp\mysql\bin\mysql.exe`; если у `root` есть пароль — добавьте `-p`):
    ```
@@ -60,7 +63,10 @@
 - `.vscode/settings.json` — те же правила для VS Code, форматтер PHP — Intelephense в стиле PSR-12,
   **форматирование при сохранении** включено для PHP. `.vscode/extensions.json` — рекомендованные расширения.
   После открытия папки в VS Code: нажмите «Доверять» (Trust) и согласитесь установить рекомендованные
-  расширения (уведомление справа внизу, или Extensions → `@recommended`). Больше ничего настраивать не нужно.
+  расширения (уведомление справа внизу, или раздел *Recommended* в панели Extensions). Больше ничего
+  настраивать не нужно. Предупреждение «Cannot validate since a PHP installation could not be found»
+  на форматирование не влияет; путь к своему `php.exe` указывайте в **пользовательских** настройках
+  (`php.validate.executablePath`), а не в `.vscode/settings.json` — на другом компьютере он другой.
 - NetBeans: File → Open Project → папка проекта. Настройки форматирования PHP хранятся в
   `nbproject/project.properties` (Properties → Formatting → *Use project specific options*): 4 пробела,
   скобки класса и метода на новой строке, без пробела после приведения типа. NetBeans **не читает**
