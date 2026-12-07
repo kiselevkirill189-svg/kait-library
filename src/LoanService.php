@@ -11,8 +11,6 @@ class LoanService
      */
     public static function issue($readerEmail, $inventoryNumber, $librarianId)
     {
-        $warnings = [];
-
         $reader = Database::fetchOne('SELECT * FROM users WHERE email = ?', [$readerEmail]);
         if (!$reader) {
             return ['ok' => false, 'message' => 'Читатель не найден'];
@@ -30,28 +28,12 @@ class LoanService
             return ['ok' => false, 'message' => $unavailableMessage];
         }
 
-        // лимит книг на руках
-        $active = Database::fetchOne(
-            'SELECT COUNT(*) AS cnt FROM loans WHERE user_id = ? AND returned_at IS NULL',
-            [$reader['id']]
-        );
-        $limit = self::loanLimit($reader['category']);
-        if ($active['cnt'] > $limit) {
-            return ['ok' => false, 'message' => 'Превышен лимит книг на руках (' . $limit . ')'];
+        // лимит книг на руках и просроченные книги
+        $loansCheck = self::checkReaderLoans($reader);
+        if ($loansCheck['error'] !== null) {
+            return ['ok' => false, 'message' => $loansCheck['error']];
         }
-
-        // просроченные книги
-        $overdue = Database::fetchOne(
-            'SELECT COUNT(*) AS cnt FROM loans WHERE user_id = ? AND returned_at IS NULL AND due_at < ?',
-            [$reader['id'], date('Y-m-d')]
-        );
-        if ($overdue['cnt'] > 0) {
-            if ($reader['category'] == 'student') {
-                return ['ok' => false, 'message' => 'У читателя есть просроченные книги'];
-            } else {
-                $warnings[] = 'У читателя есть просроченные книги (' . $overdue['cnt'] . ')';
-            }
-        }
+        $warnings = $loansCheck['warnings'];
 
         // бронирования: свободный экземпляр нельзя выдать, если его ждут другие
         $queue = self::reservationQueue($copy['book_id'], $reader['id']);
@@ -77,6 +59,39 @@ class LoanService
             'due_at' => $dueAt,
             'warnings' => $warnings,
         ];
+    }
+
+    /**
+     * Проверка книг на руках у читателя: лимит и просрочки.
+     * Возвращает ['error' => текст отказа или null, 'warnings' => []].
+     */
+    private static function checkReaderLoans($reader)
+    {
+        $warnings = [];
+
+        // лимит книг на руках
+        $active = Database::fetchOne(
+            'SELECT COUNT(*) AS cnt FROM loans WHERE user_id = ? AND returned_at IS NULL',
+            [$reader['id']]
+        );
+        $limit = self::loanLimit($reader['category']);
+        if ($active['cnt'] > $limit) {
+            return ['error' => 'Превышен лимит книг на руках (' . $limit . ')', 'warnings' => []];
+        }
+
+        // просроченные книги
+        $overdue = Database::fetchOne(
+            'SELECT COUNT(*) AS cnt FROM loans WHERE user_id = ? AND returned_at IS NULL AND due_at < ?',
+            [$reader['id'], date('Y-m-d')]
+        );
+        if ($overdue['cnt'] > 0) {
+            if ($reader['category'] == 'student') {
+                return ['error' => 'У читателя есть просроченные книги', 'warnings' => []];
+            } else {
+                $warnings[] = 'У читателя есть просроченные книги (' . $overdue['cnt'] . ')';
+            }
+        }
+        return ['error' => null, 'warnings' => $warnings];
     }
 
     /**
