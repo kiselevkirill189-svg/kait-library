@@ -35,11 +35,7 @@ class LoanService
             'SELECT COUNT(*) AS cnt FROM loans WHERE user_id = ? AND returned_at IS NULL',
             [$reader['id']]
         );
-        if ($reader['category'] == 'student') {
-            $limit = MAX_BOOKS_STUDENT;
-        } else {
-            $limit = MAX_BOOKS_TEACHER;
-        }
+        $limit = self::loanLimit($reader['category']);
         if ($active['cnt'] > $limit) {
             return ['ok' => false, 'message' => 'Превышен лимит книг на руках (' . $limit . ')'];
         }
@@ -128,6 +124,17 @@ class LoanService
             return 'Экземпляр на ремонте';
         }
         return 'Экземпляр списан или утерян';
+    }
+
+    /**
+     * Сколько книг одновременно может быть на руках у читателя этой категории.
+     */
+    private static function loanLimit($category)
+    {
+        if ($category == 'student') {
+            return MAX_BOOKS_STUDENT;
+        }
+        return MAX_BOOKS_TEACHER;
     }
 
     /**
