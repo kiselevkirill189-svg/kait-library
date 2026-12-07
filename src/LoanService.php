@@ -54,25 +54,11 @@ class LoanService
         }
 
         // бронирования: свободный экземпляр нельзя выдать, если его ждут другие
-        $reservations = Database::fetchAll(
-            "SELECT * FROM reservations WHERE book_id = ? AND status = 'active' ORDER BY created_at",
-            [$copy['book_id']]
-        );
-        $ownReservation = null;
-        $othersBefore = 0;
-        foreach ($reservations as $reservation) {
-            if ($reservation['user_id'] == $reader['id']) {
-                $ownReservation = $reservation;
-                break;
-            }
-            $othersBefore++;
+        $queue = self::reservationQueue($copy['book_id'], $reader['id']);
+        if ($queue['blocked']) {
+            return ['ok' => false, 'message' => 'Все свободные экземпляры забронированы другими читателями'];
         }
-        if ($othersBefore > 0) {
-            $available = BookRepository::availableCount($copy['book_id']);
-            if ($available <= $othersBefore) {
-                return ['ok' => false, 'message' => 'Все свободные экземпляры забронированы другими читателями'];
-            }
-        }
+        $ownReservation = $queue['own'];
 
         $dueAt = self::dueDate($reader['category']);
 
@@ -118,6 +104,34 @@ class LoanService
             return MAX_BOOKS_STUDENT;
         }
         return MAX_BOOKS_TEACHER;
+    }
+
+    /**
+     * Разбор очереди активных бронирований книги для читателя.
+     * Возвращает ['own' => бронь читателя или null,
+     *             'blocked' => true, если все свободные экземпляры ждут читатели раньше него].
+     */
+    private static function reservationQueue($bookId, $readerId)
+    {
+        $reservations = Database::fetchAll(
+            "SELECT * FROM reservations WHERE book_id = ? AND status = 'active' ORDER BY created_at",
+            [$bookId]
+        );
+        $ownReservation = null;
+        $othersBefore = 0;
+        foreach ($reservations as $reservation) {
+            if ($reservation['user_id'] == $readerId) {
+                $ownReservation = $reservation;
+                break;
+            }
+            $othersBefore++;
+        }
+        $blocked = false;
+        if ($othersBefore > 0) {
+            $available = BookRepository::availableCount($bookId);
+            $blocked = $available <= $othersBefore;
+        }
+        return ['own' => $ownReservation, 'blocked' => $blocked];
     }
 
     /**
