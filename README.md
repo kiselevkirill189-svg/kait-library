@@ -23,8 +23,27 @@ PHP 8, MySQL 8, без фреймворков. Клиентская часть �
 ## Установка
 
 1. Скопируйте проект в папку веб-сервера (XAMPP: `htdocs`, OpenServer: `domains`).
-2. Создайте базу данных `kait_library` и импортируйте `database/schema.sql`.
-3. Откройте `http://localhost/kait-library/public/`.
+2. Создайте базу данных `kait_library` (кодировка `utf8mb4`) и импортируйте **по порядку**
+   `database/schema.sql` (структура), затем `database/seed.sql` (тестовые данные):
+   ```
+   mysql -u root -e "CREATE DATABASE kait_library CHARACTER SET utf8mb4"
+   mysql -u root kait_library < database/schema.sql
+   mysql -u root kait_library < database/seed.sql
+   ```
+   В XAMPP то же самое можно сделать через phpMyAdmin → «Импорт». Подходит MySQL 8 или MariaDB 10.6+.
+3. Скопируйте `.env.example` в `.env` (`copy .env.example .env`) и при необходимости поправьте
+   `DB_USER`, `DB_PASS` и `APP_URL` (если папка проекта называется не `kait-library`).
+4. Откройте `http://localhost/kait-library/public/`.
+   Без Apache можно запустить встроенный сервер PHP: `php -S 127.0.0.1:8080 -t public` → `http://127.0.0.1:8080/`.
+
+Тестовые пользователи (пароль у всех `password`):
+
+| Email | Роль |
+|---|---|
+| admin@kait20.ru | администратор |
+| librarian@kait20.ru | библиотекарь |
+| ivanov@student.kait20.ru | читатель (студент) |
+| kuznetsov@kait20.ru | читатель (преподаватель) |
 
 ## Структура
 
