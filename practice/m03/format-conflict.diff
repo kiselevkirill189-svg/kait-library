@@ -1,0 +1,104 @@
+# git diff --stat после Source → Format в NetBeans
+ src/Auth.php | 54 +++++++++++++++++++++++-------------------------------
+ 1 file changed, 23 insertions(+), 31 deletions(-)
+
+diff --git a/src/Auth.php b/src/Auth.php
+index 99bf538..cb04ab9 100644
+--- a/src/Auth.php
++++ b/src/Auth.php
+@@ -1,9 +1,8 @@
+ <?php
+ 
+-class Auth
+-{
+-    public static function user()
+-    {
++class Auth {
++
++    public static function user() {
+         if (empty($_SESSION['user_id'])) {
+             return null;
+         }
+@@ -14,22 +13,19 @@ class Auth
+         return $user;
+     }
+ 
+-    public static function check()
+-    {
++    public static function check() {
+         return self::user() !== null;
+     }
+ 
+-    public static function hasRole($roles)
+-    {
++    public static function hasRole($roles) {
+         $user = self::user();
+         if (!$user) {
+             return false;
+         }
+-        return in_array($user['role'], (array)$roles);
++        return in_array($user['role'], (array) $roles);
+     }
+ 
+-    public static function attempt($email, $password)
+-    {
++    public static function attempt($email, $password) {
+         $user = Database::fetchOne('SELECT * FROM users WHERE email = ?', [$email]);
+         if (!$user) {
+             return false;
+@@ -44,39 +40,35 @@ class Auth
+         return true;
+     }
+ 
+-    public static function register($data)
+-    {
++    public static function register($data) {
+         return Database::insert(
+-            'INSERT INTO users (full_name, email, password, role, category, group_name, phone, created_at)
++                        'INSERT INTO users (full_name, email, password, role, category, group_name, phone, created_at)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+-            [
+-                $data['full_name'],
+-                $data['email'],
+-                md5($data['password']),
+-                'reader',
+-                $data['category'] ?? 'student',
+-                $data['group_name'] ?? null,
+-                $data['phone'] ?? null,
+-                date('Y-m-d H:i:s'),
+-            ]
+-        );
++                        [
++                            $data['full_name'],
++                            $data['email'],
++                            md5($data['password']),
++                            'reader',
++                            $data['category'] ?? 'student',
++                            $data['group_name'] ?? null,
++                            $data['phone'] ?? null,
++                            date('Y-m-d H:i:s'),
++                        ]
++                );
+     }
+ 
+-    public static function logout()
+-    {
++    public static function logout() {
+         $_SESSION = [];
+         session_destroy();
+     }
+ 
+-    public static function requireLogin()
+-    {
++    public static function requireLogin() {
+         if (!self::check()) {
+             redirect('login');
+         }
+     }
+ 
+-    public static function requireRole($roles)
+-    {
++    public static function requireRole($roles) {
+         self::requireLogin();
+         if (!self::hasRole($roles)) {
+             http_response_code(403);
