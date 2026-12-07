@@ -51,7 +51,7 @@
 
 | Среда | Как экспортировали | Файл в `practice/m04/` |
 |---|---|---|
-| VS Code 1.146 | Шестерёнка → Profiles → профиль Default (Intelephense, EditorConfig) → «…» → Export → Local file | `vscode.code-profile` |
+| VS Code 1.146 | Шестерёнка → Profiles → профиль Default → «…» → Export → имя «ПП03» → Local file. В файле: пользовательские настройки, 19 расширений (среди них Intelephense и EditorConfig) и состояние интерфейса; паролей, почты и путей нет | `vscode.code-profile` |
 | Apache NetBeans 32 | Tools → Options → Export → All (General, Editor, Formatting, Projects, PHP …) → Browse → `netbeans-settings.zip` (34 файла) | `netbeans-settings.zip` |
 
 В экспорт NetBeans попали не только настройки, но и машинно-зависимые данные: путь к userdir
