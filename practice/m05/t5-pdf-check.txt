@@ -1,0 +1,32 @@
+Author:          эрик коналян
+Creator:         Writer
+Producer:        LibreOfficeDev 26.8.0.0.alpha0 (X86_64)
+CreationDate:    Tue Dec  8 23:30:28 2026 MSK
+Custom Metadata: no
+Metadata Stream: yes
+Tagged:          yes
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           22
+Encrypted:       no
+Page size:       595.304 x 841.89 pts (A4)
+Page rot:        0
+File size:       821247 bytes
+Optimized:       no
+PDF version:     1.7
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+BAAAAA+LiberationSerif               TrueType          WinAnsi          yes yes yes    817  0
+CAAAAA+LiberationSerif-Bold          TrueType          WinAnsi          yes yes yes    822  0
+DAAAAA+LiberationSerif-Bold          TrueType          WinAnsi          yes yes yes    832  0
+EAAAAA+LiberationSerif               TrueType          WinAnsi          yes yes yes    807  0
+FAAAAA+Carlito                       TrueType          WinAnsi          yes yes yes    852  0
+GAAAAA+NotoSans-Regular              TrueType          WinAnsi          yes yes yes    802  0
+HAAAAA+LiberationSerif-Bold          TrueType          WinAnsi          yes yes yes    827  0
+IAAAAA+LiberationMono                TrueType          WinAnsi          yes yes yes    837  0
+JAAAAA+OpenSymbol                    TrueType          WinAnsi          yes yes yes    857  0
+KAAAAA+LiberationSerif               TrueType          WinAnsi          yes yes yes    812  0
+LAAAAA+LiberationMono                TrueType          WinAnsi          yes yes yes    847  0
+MAAAAA+LiberationMono                TrueType          WinAnsi          yes yes yes    842  0
