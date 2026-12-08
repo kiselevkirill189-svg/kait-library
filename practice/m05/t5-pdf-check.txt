@@ -30,3 +30,32 @@ JAAAAA+OpenSymbol                    TrueType          WinAnsi          yes yes 
 KAAAAA+LiberationSerif               TrueType          WinAnsi          yes yes yes    812  0
 LAAAAA+LiberationMono                TrueType          WinAnsi          yes yes yes    847  0
 MAAAAA+LiberationMono                TrueType          WinAnsi          yes yes yes    842  0
+
+ONLYOFFICE 10.0.0.169
+Author:          эрик коналян
+Creator:         ONLYOFFICE/10.0.0.169
+Producer:        ONLYOFFICE/10.0.0.169
+CreationDate:    Tue Dec  8 23:56:24 2026 MSK
+ModDate:         Tue Dec  8 23:56:24 2026 MSK
+Custom Metadata: no
+Metadata Stream: yes
+Tagged:          yes
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           22
+Encrypted:       no
+Page size:       595.3 x 841.9 pts (A4)
+Page rot:        0
+File size:       759657 bytes
+Optimized:       no
+PDF version:     2.0
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+BAAAAA+Liberation Serif              CID TrueType      Identity-H       yes yes yes     14  0
+CAAAAA+Liberation Serif-Bold         CID TrueType      Identity-H       yes yes yes     23  0
+DAAAAA+Carlito                       CID TrueType      Identity-H       yes yes yes     35  0
+EAAAAA+Liberation Sans               CID TrueType      Identity-H       yes yes yes     47  0
+FAAAAA+Liberation Mono               CID TrueType      Identity-H       yes yes yes     65  0
+GAAAAA+Standard Symbols PS           CID Type 0C       Identity-H       yes yes yes     86  0
