@@ -44,7 +44,7 @@ class ReportService
         $daysLate = floor((strtotime(date('Y-m-d')) - strtotime($loan['due_at'])) / 86400);
         $fine = 0;
         if ($readerCategory == 'student') {
-            $fine = $daysLate * 15;
+            $fine = $daysLate * FINE_PER_DAY;
         }
 
         return [
