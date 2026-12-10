@@ -1,0 +1,26 @@
+@startuml
+actor Библиотекарь as U
+participant "index.php" as P
+participant "ReportService" as S
+database "База данных" as D
+U -> P : GET страницы должников
+alt Доступ разрешён
+  P -> S : debtors()
+  S -> D : Запрос читателей
+  loop Каждый читатель
+    S -> D : Невозвращённые выдачи
+    loop Каждая выдача
+      alt Срок раньше сегодня
+        S -> D : Запрос экземпляра и книги
+        S -> S : Дни и штраф, накопление суммы
+      else Срок ещё не прошёл
+        S -> S : Пропуск выдачи
+      end
+    end
+  end
+  S --> P : Читатели с просрочками
+  P --> U : Страница отчёта
+else Доступ отклонён
+  P --> U : Вход или HTTP 403
+end
+@enduml
