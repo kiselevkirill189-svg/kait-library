@@ -2,4 +2,4 @@
 
 В комплекте план, журнал находок и процедура повторной проверки. Индивидуальная инспекция выполнена, групповое ревью требует участников.
 
-[Скачать материалы М12 и отчёт Word](https://github.com/kiselevkirill189-svg/kait-library/releases/download/pp03-m01-m13/PP03-M12.zip)
+[Скачать материалы М12 и отчёт Word](https://github.com/kiselevkirill189-svg/kait-library/releases/download/pp03-m01-m13/PP03-M12-final.zip)
