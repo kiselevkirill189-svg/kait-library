@@ -9,14 +9,23 @@ class ReportService
     {
         $result = [];
         $users = Database::fetchAll("SELECT * FROM users WHERE role = 'reader' ORDER BY full_name");
+        $loansByUser = [];
+        $activeLoans = Database::fetchAll(
+            "SELECT l.user_id, l.due_at, c.inventory_number, b.title
+             FROM loans l
+             JOIN users u ON u.id = l.user_id AND u.role = 'reader'
+             LEFT JOIN copies c ON c.id = l.copy_id
+             LEFT JOIN books b ON b.id = c.book_id
+             WHERE l.returned_at IS NULL
+             ORDER BY l.id"
+        );
+        foreach ($activeLoans as $activeLoan) {
+            $loansByUser[$activeLoan['user_id']][] = $activeLoan;
+        }
         foreach ($users as $user) {
-            $loans = Database::fetchAll(
-                'SELECT * FROM loans WHERE user_id = ? AND returned_at IS NULL',
-                [$user['id']]
-            );
             $overdueBooks = [];
             $totalFine = 0;
-            foreach ($loans as $activeLoan) {
+            foreach ($loansByUser[$user['id']] ?? [] as $activeLoan) {
                 if (strtotime($activeLoan['due_at']) < strtotime(date('Y-m-d'))) {
                     $overdueBook = self::describeOverdueLoan($activeLoan, $user['category']);
                     $totalFine += $overdueBook['fine'];
@@ -39,17 +48,15 @@ class ReportService
      */
     private static function describeOverdueLoan($loan, $readerCategory)
     {
-        $copy = Database::fetchOne('SELECT * FROM copies WHERE id = ?', [$loan['copy_id']]);
-        $book = Database::fetchOne('SELECT * FROM books WHERE id = ?', [$copy['book_id']]);
         $daysLate = floor((strtotime(date('Y-m-d')) - strtotime($loan['due_at'])) / 86400);
         $fine = 0;
         if ($readerCategory == 'student') {
-            $fine = $daysLate * 15;
+            $fine = $daysLate * FINE_PER_DAY;
         }
 
         return [
-            'title' => $book['title'],
-            'inventory_number' => $copy['inventory_number'],
+            'title' => $loan['title'],
+            'inventory_number' => $loan['inventory_number'],
             'due_at' => $loan['due_at'],
             'days_late' => $daysLate,
             'fine' => $fine,
