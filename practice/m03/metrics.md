@@ -19,7 +19,7 @@
 | Файлов с отступами табуляцией | 1 (`src/ReportService.php`) | 0 | `git grep -l -P "^\t" -- "*.php"` |
 | Замечаний инспекции VS Code (вкладка Problems) | 62 (0 ошибок, 0 предупреждений, 62 информационных) | 73 (0 / 0 / 73) | все замечания — Intelephense P1132 «Parameter has no type information»; +11 приходятся на параметры новых методов без типов. Перед подсчётом открывались все файлы `src/` |
 | Замечаний инспекции второй IDE | Source → Inspect: 0; подсказок в `LoanService.php`: 2 | Source → Inspect: 0; подсказок в `LoanService.php`: 4 | Source → Inspect работает только через внешние анализаторы (Code Sniffer, PHPStan, Psalm и др.), а они не установлены. Встроенные подсказки NetBeans видны на полях открытого файла: до — «Method Length is 94 Lines (20 allowed)» у `issue` и длина `returnBook`; после — `issue` (32 строки), `checkReaderLoans`, `returnBook` и «Class Length is 208 Lines (200 allowed)» |
-| Ошибок линтера (заполняется в М04) | | | |
+| Ошибок линтера (заполняется в М04) | 113 в 26 файлах | 9 в 4 файлах | PHP_CodeSniffer 4.0.4, правила `phpcs.xml` (PSR-12), замер в М04. До: 78 — отступы табуляцией (`ReportService.php`), 26 — CRLF в рабочей копии (при `core.autocrlf=true` и без `.gitattributes` git извлекает все PHP-файлы с CRLF), 9 — оформление заголовка файла и однострочные `if`. После `phpcbf` в М04 — 0 |
 
 Скриншоты: `vscode-problems-before.png` (вкладка Problems до изменений), `netbeans-loanservice-before.png` и `netbeans-loanservice-after.png` (подсказки NetBeans до и после).
 
