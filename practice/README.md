@@ -34,3 +34,17 @@
 В М09 опубликованы рефакторинг и регрессия. Проверка в двух IDE и перекрёстное ревью ещё не проведены.
 
 В каждой папке `mNN/` в конце модуля должен лежать отчёт `ISPO332_Familiya_MNN.docx`.
+
+
+## Актуальные материалы ПП.03
+
+- [Полное дерево проекта с М01–М13](https://github.com/kiselevkirill189-svg/kait-library/releases/download/pp03-m01-m13/kait-library-M01-M13-final.zip)
+- [Все 13 расширенных отчётов Word](https://github.com/kiselevkirill189-svg/kait-library/releases/download/pp03-m01-m13/PP03-Kiselev-Word-M01-M13.zip)
+- [Сверка с заданиями и оставшиеся этапы](verification.md)
+
+### Отдельные комплекты М10–М13
+
+- [М10 — материалы и отчёт](https://github.com/kiselevkirill189-svg/kait-library/releases/download/pp03-m01-m13/PP03-M10-final.zip)
+- [М11 — материалы и отчёт](https://github.com/kiselevkirill189-svg/kait-library/releases/download/pp03-m01-m13/PP03-M11-final.zip)
+- [М12 — материалы и отчёт](https://github.com/kiselevkirill189-svg/kait-library/releases/download/pp03-m01-m13/PP03-M12-final.zip)
+- [М13 — материалы и отчёт](https://github.com/kiselevkirill189-svg/kait-library/releases/download/pp03-m01-m13/PP03-M13-final.zip)
