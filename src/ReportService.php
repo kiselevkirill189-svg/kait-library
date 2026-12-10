@@ -16,23 +16,11 @@ class ReportService
             );
             $overdueBooks = [];
             $totalFine = 0;
-            foreach ($loans as $loan) {
-                if (strtotime($loan['due_at']) < strtotime(date('Y-m-d'))) {
-                    $copy = Database::fetchOne('SELECT * FROM copies WHERE id = ?', [$loan['copy_id']]);
-                    $book = Database::fetchOne('SELECT * FROM books WHERE id = ?', [$copy['book_id']]);
-                    $daysLate = floor((strtotime(date('Y-m-d')) - strtotime($loan['due_at'])) / 86400);
-                    $fine = 0;
-                    if ($user['category'] == 'student') {
-                        $fine = $daysLate * 15;
-                    }
-                    $totalFine += $fine;
-                    $overdueBooks[] = [
-                        'title' => $book['title'],
-                        'inventory_number' => $copy['inventory_number'],
-                        'due_at' => $loan['due_at'],
-                        'days_late' => $daysLate,
-                        'fine' => $fine,
-                    ];
+            foreach ($loans as $activeLoan) {
+                if (strtotime($activeLoan['due_at']) < strtotime(date('Y-m-d'))) {
+                    $overdueBook = self::describeOverdueLoan($activeLoan, $user['category']);
+                    $totalFine += $overdueBook['fine'];
+                    $overdueBooks[] = $overdueBook;
                 }
             }
             if (count($overdueBooks) > 0) {
@@ -44,6 +32,28 @@ class ReportService
             }
         }
         return $result;
+    }
+
+    /**
+     * Данные одной просроченной выдачи для отчёта.
+     */
+    private static function describeOverdueLoan($loan, $readerCategory)
+    {
+        $copy = Database::fetchOne('SELECT * FROM copies WHERE id = ?', [$loan['copy_id']]);
+        $book = Database::fetchOne('SELECT * FROM books WHERE id = ?', [$copy['book_id']]);
+        $daysLate = floor((strtotime(date('Y-m-d')) - strtotime($loan['due_at'])) / 86400);
+        $fine = 0;
+        if ($readerCategory == 'student') {
+            $fine = $daysLate * 15;
+        }
+
+        return [
+            'title' => $book['title'],
+            'inventory_number' => $copy['inventory_number'],
+            'due_at' => $loan['due_at'],
+            'days_late' => $daysLate,
+            'fine' => $fine,
+        ];
     }
 
     /**
