@@ -1,0 +1,9 @@
+#!/bin/sh
+# Install only in the disposable bare repository for the exercise.
+while read -r old new ref; do
+    if [ "$ref" = refs/heads/main ]; then
+        printf '%s\n' 'Direct updates to main are blocked on this training remote.' >&2
+        exit 1
+    fi
+done
+exit 0
