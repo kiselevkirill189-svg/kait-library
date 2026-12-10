@@ -1,0 +1,19 @@
+name: PP03 quality
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  php-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP syntax
+        run: git ls-files -z -- '*.php' | xargs -0 -r -n 1 php -l
+      - name: Server validator
+        run: php practice/m11/validator-smoke.php
+      - name: Debtors regression
+        run: php practice/m10/report-regression.php

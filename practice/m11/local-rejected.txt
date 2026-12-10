@@ -1,0 +1,4 @@
+remote: Direct updates to main are blocked on this training remote.
+To /workspace/scratch/7be66fd54fcc/remaining/tmp/hook-server.git
+ ! [remote rejected] HEAD -> main (pre-receive hook declined)
+error: failed to push some refs to '/workspace/scratch/7be66fd54fcc/remaining/tmp/hook-server.git'
