@@ -1,0 +1,27 @@
+Контрольный прогон инструментов М09
+
+VS Code:
+1.150.0
+c1c08d4bc39acf595a956a93846b9cd257d466af
+x64
+Intelephense 1.18.5, запросы LSP на чистой копии исходного файла:
+ReportService: debtors, debtorsCsv, stats
+rename: null
+formatting: []
+
+Apache NetBeans:
+Product Version         = Apache NetBeans IDE 32
+Java; VM; Vendor        = 21.0.13.1; OpenJDK 64-Bit Server VM 21.0.13.1+2-1-deb13u1-Debian; Debian
+org.netbeans.modules.php.editor/2 [2.51.0.2 2 32-fc5046fd498585541bc4319289bacced991054ec]
+org.netbeans.modules.php.refactoring [1.65 32-fc5046fd498585541bc4319289bacced991054ec]
+
+Результат разбора PHP-модулем NetBeans:
+before.php
+debtors parameters=0
+debtorsCsv parameters=0
+stats parameters=0
+ReportService.php
+debtors parameters=0
+describeOverdueLoan parameters=2
+debtorsCsv parameters=0
+stats parameters=0
